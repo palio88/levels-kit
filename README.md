@@ -143,4 +143,4 @@ Issues and pull requests are welcome, especially more contracts and session cale
 
 ## License
 
-License to be added. See [DISCLAIMER.md](DISCLAIMER.md).
+[MIT](LICENSE). See [DISCLAIMER.md](DISCLAIMER.md).
