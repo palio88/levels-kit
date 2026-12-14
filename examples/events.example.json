@@ -1,0 +1,4 @@
+[
+  {"time": "2026-01-06T09:00:00-06:00", "title": "Example: scheduled economic data release", "impact": "high"},
+  {"time": "2026-01-06T13:00:00-06:00", "title": "Example: Treasury auction results", "impact": "medium"}
+]

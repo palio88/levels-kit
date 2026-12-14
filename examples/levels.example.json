@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "symbol": "MNQ",
+  "display_name": "Micro E-mini Nasdaq-100",
+  "generated_at": "2026-01-06T13:20:00Z",
+  "timezone": "America/Chicago",
+  "session": {
+    "label": "Mon 5 PM → Tue 4 PM CT",
+    "start": "2026-01-05T17:00-06:00",
+    "end": "2026-01-06T16:00-06:00"
+  },
+  "window": {
+    "label": "7–8 AM",
+    "start": "2026-01-06T07:00-06:00",
+    "end": "2026-01-06T08:00-06:00"
+  },
+  "price": {
+    "last": 20948.25,
+    "as_of": "2026-01-06T07:00-06:00",
+    "confirmed": true,
+    "source": "examples/bars.example.csv (synthetic)"
+  },
+  "last_hour": {
+    "open": 20959.0,
+    "high": 20974.25,
+    "low": 20943.0,
+    "close": 20949.5
+  },
+  "this_hour_open": 20949.5,
+  "bias": {
+    "direction": "bearish",
+    "timeframes": [
+      "4h",
+      "1h"
+    ],
+    "summary": "The last three 4-hour closes are falling and the last three 1-hour closes are falling, so the read is bearish."
+  },
+  "levels": [
+    {
+      "price": 20850.0,
+      "label": "Round number 20,850",
+      "kind": "round_number",
+      "strength": "minor"
+    },
+    {
+      "price": 20863.25,
+      "label": "S2",
+      "kind": "pivot",
+      "strength": "minor"
+    },
+    {
+      "price": 20900.0,
+      "label": "Round number 20,900",
+      "kind": "round_number",
+      "strength": "minor"
+    },
+    {
+      "price": 20912.5,
+      "label": "Prior session low",
+      "kind": "prior_low",
+      "strength": "major"
+    },
+    {
+      "price": 20926.0,
+      "label": "Overnight low",
+      "kind": "overnight_low",
+      "strength": "major"
+    },
+    {
+      "price": 20943.0,
+      "label": "Last hour low",
+      "kind": "last_hour_low",
+      "strength": "minor",
+      "also": [
+        "S1"
+      ]
+    },
+    {
+      "price": 20950.0,
+      "label": "Round number 20,950",
+      "kind": "round_number",
+      "strength": "minor"
+    },
+    {
+      "price": 20974.25,
+      "label": "Last hour high",
+      "kind": "last_hour_high",
+      "strength": "minor"
+    },
+    {
+      "price": 20993.25,
+      "label": "Pivot",
+      "kind": "pivot",
+      "strength": "minor"
+    },
+    {
+      "price": 21000.0,
+      "label": "Round number 21,000",
+      "kind": "round_number",
+      "strength": "minor"
+    },
+    {
+      "price": 21025.0,
+      "label": "Prior session close",
+      "kind": "prior_close",
+      "strength": "minor"
+    },
+    {
+      "price": 21041.5,
+      "label": "Overnight high",
+      "kind": "overnight_high",
+      "strength": "major",
+      "also": [
+        "Prior session high"
+      ]
+    },
+    {
+      "price": 21074.25,
+      "label": "R1",
+      "kind": "pivot",
+      "strength": "minor"
+    },
+    {
+      "price": 21123.25,
+      "label": "R2",
+      "kind": "pivot",
+      "strength": "minor"
+    }
+  ],
+  "scenarios": [
+    {
+      "direction": "long",
+      "trigger": {
+        "timeframe": "15m",
+        "condition": "close_above",
+        "price": 20950.0,
+        "label": "Round number 20,950"
+      },
+      "target": {
+        "price": 20974.25,
+        "label": "Last hour high"
+      },
+      "text": "15m close above 20,950 → long, target 20,974.25"
+    },
+    {
+      "direction": "long",
+      "trigger": {
+        "timeframe": "15m",
+        "condition": "close_above",
+        "price": 20974.25,
+        "label": "Last hour high"
+      },
+      "target": {
+        "price": 20993.25,
+        "label": "Pivot"
+      },
+      "text": "15m close above 20,974.25 → long, target 20,993.25"
+    },
+    {
+      "direction": "short",
+      "trigger": {
+        "timeframe": "15m",
+        "condition": "close_below",
+        "price": 20943.0,
+        "label": "Last hour low"
+      },
+      "target": {
+        "price": 20926.0,
+        "label": "Overnight low"
+      },
+      "text": "15m close below 20,943 → short, target 20,926"
+    },
+    {
+      "direction": "short",
+      "trigger": {
+        "timeframe": "15m",
+        "condition": "close_below",
+        "price": 20926.0,
+        "label": "Overnight low"
+      },
+      "target": {
+        "price": 20912.5,
+        "label": "Prior session low"
+      },
+      "text": "15m close below 20,926 → short, target 20,912.50"
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-01-06T09:00:00-06:00",
+      "title": "Example: scheduled economic data release",
+      "impact": "high"
+    },
+    {
+      "time": "2026-01-06T13:00:00-06:00",
+      "title": "Example: Treasury auction results",
+      "impact": "medium"
+    }
+  ],
+  "notes": [],
+  "disclaimer": "Reference levels and conditional scenarios only. Not financial advice."
+}

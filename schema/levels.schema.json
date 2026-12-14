@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/levels.schema.json",
+  "title": "Futures if-then levels",
+  "description": "Reference levels and conditional if-then scenarios for one futures contract and one hourly window. Not financial advice.",
+  "type": "object",
+  "required": ["schema_version", "symbol", "generated_at", "timezone", "session", "window", "price", "levels", "scenarios", "disclaimer"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "symbol": { "type": "string", "examples": ["MNQ", "MES", "MGC"] },
+    "display_name": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time", "description": "When this file was written, ISO 8601 with offset." },
+    "timezone": { "type": "string", "description": "IANA zone used for every label, e.g. America/Chicago." },
+    "session": { "$ref": "#/$defs/span", "description": "The exchange trading day, e.g. Mon 5 PM -> Tue 4 PM CT." },
+    "window": { "$ref": "#/$defs/span", "description": "The hour these levels are for, e.g. 7-8 AM." },
+    "price": {
+      "type": "object",
+      "required": ["last", "confirmed", "source"],
+      "properties": {
+        "last": { "type": ["number", "null"] },
+        "as_of": { "type": ["string", "null"], "format": "date-time" },
+        "confirmed": { "type": "boolean", "description": "False when the price could not be checked against a fresh source. Widgets should say so." },
+        "source": { "type": "string" }
+      }
+    },
+    "last_hour": {
+      "type": ["object", "null"],
+      "properties": {
+        "open": { "type": "number" }, "high": { "type": "number" },
+        "low": { "type": "number" }, "close": { "type": "number" }
+      }
+    },
+    "this_hour_open": { "type": ["number", "null"] },
+    "bias": {
+      "type": ["object", "null"],
+      "required": ["direction"],
+      "properties": {
+        "direction": { "enum": ["bullish", "bearish", "neutral"] },
+        "timeframes": { "type": "array", "items": { "type": "string" } },
+        "summary": { "type": "string", "description": "One or two plain sentences on what happened and why." }
+      }
+    },
+    "levels": {
+      "type": "array",
+      "description": "Sorted low to high.",
+      "items": {
+        "type": "object",
+        "required": ["price", "label", "strength"],
+        "properties": {
+          "price": { "type": "number" },
+          "label": { "type": "string" },
+          "kind": {
+            "enum": ["prior_high", "prior_low", "prior_close", "overnight_high", "overnight_low", "session_high", "session_low", "last_hour_high", "last_hour_low", "pivot", "round_number", "custom"]
+          },
+          "strength": { "enum": ["major", "minor"] },
+          "also": { "type": "array", "items": { "type": "string" }, "description": "Labels of nearby levels merged into this one." }
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["direction", "trigger", "target", "text"],
+        "properties": {
+          "direction": { "enum": ["long", "short"] },
+          "trigger": {
+            "type": "object",
+            "required": ["timeframe", "condition", "price"],
+            "properties": {
+              "timeframe": { "type": "string", "examples": ["5m", "15m"] },
+              "condition": { "enum": ["close_above", "close_below"] },
+              "price": { "type": "number" },
+              "label": { "type": "string" }
+            }
+          },
+          "target": {
+            "type": "object",
+            "required": ["price"],
+            "properties": { "price": { "type": "number" }, "label": { "type": "string" } }
+          },
+          "text": { "type": "string", "examples": ["15m close below 20,943 -> short, target 20,926"] }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["time", "title"],
+        "properties": {
+          "time": { "type": "string", "format": "date-time" },
+          "title": { "type": "string" },
+          "impact": { "enum": ["high", "medium", "low"] }
+        }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } },
+    "disclaimer": { "type": "string", "pattern": "(?i)not financial advice" }
+  },
+  "$defs": {
+    "span": {
+      "type": "object",
+      "required": ["label", "start", "end"],
+      "properties": {
+        "label": { "type": "string" },
+        "start": { "type": "string", "format": "date-time" },
+        "end": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}
